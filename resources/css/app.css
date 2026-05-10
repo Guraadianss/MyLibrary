@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Montserrat', 'Poppins', sans-serif;
+
+    --color-background: #F8FAFC;
+    --color-primary: #1D4ED8;
+    --color-secondary: #3B82F6;
+    --color-accent: #EFF6FF;
+    --color-text: #0F172A;
+
+    --shadow-primary: 0 10px 30px -5px rgba(29, 78, 216, 0.1), 0 4px 12px -4px rgba(29, 78, 216, 0.05);
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@utility glass-warm {
+    @apply bg-white/60 backdrop-blur-md border border-white/40 shadow-primary;
+}
+
+@utility glass-primary {
+    @apply bg-primary/10 backdrop-blur-md border border-primary/20;
+}
+
+html {
+    /* Apply global 75% zoom as requested */
+    zoom: 0.75;
+}
+
+body {
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+}
+
+/* Custom Scrollbar Styling that matches the Warm theme */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--color-secondary);
+    border-radius: 10px;
+    opacity: 0.5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-primary);
+}
+
+/* Ensure no overlap on fixed elements like sidebar */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
